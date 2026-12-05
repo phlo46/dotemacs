@@ -34,7 +34,14 @@ The package name is the symbol in `:vc (PACKAGE ...)`. When `:vc` has no package
    - Otherwise the next pin stays the current `:rev` string. This covers a pin that is already that tag, a pin that does not resolve, a pin that is not an ancestor of the candidate, a checkout with no upstream tip, and a checkout with no tag reachable from that tip.
 
 4. In `init.el`, replace only the `:rev` string of each package whose next pin differs from its current pin. Compare with `git diff` first.
-5. For each package whose `:rev` changed, delete its installed checkout in the running Emacs with `package-delete`, passing force and nosave so `package-selected-packages` stays unchanged. Then install that package again in this session with `package-vc-install` at the new `:rev`. When the `:vc` form has a `:url`, pass that URL. The checkout then matches the pin that step 6 commits.
+
+5. For each package whose `:rev` changed, reinstall it and its dependencies in the running Emacs.
+
+   Delete the package with `package-delete`, passing force and nosave, so `package-selected-packages` stays unchanged. Then delete each non-built-in dependency named in its `Package-Requires` the same way. Delete the package before its dependencies.
+
+   Reinstall each dependency before the package. A dependency that has its own `:vc` pin is installed with `package-vc-install` at that pin. Any other dependency is installed with `package-install` and dont-select. Do not refresh package archives unless the cached tarball is missing. Then refresh and install the version the archive currently offers.
+
+   Then install the package with `package-vc-install` at the new `:rev`. When the `:vc` form has a `:url`, pass that URL. The checkout then matches the pin that step 6 commits.
 6. Leave the diff unstaged. Use the `/report-package-updates` skill to report the changed pins and commit that diff.
 
 ## Safety boundaries
