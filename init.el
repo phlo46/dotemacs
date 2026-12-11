@@ -545,7 +545,7 @@
 
 ;; agent-shell
 (use-package agent-shell
-  :vc (:rev "v0.99.7")
+  :vc (:rev "v1.0.4")
   :bind (("C-c a r" . agent-shell-send-region)
          ("C-c a R" . agent-shell-send-region-to)
          ("C-c a f" . agent-shell-send-file)
