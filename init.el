@@ -378,7 +378,7 @@
 
 ;; ghostel
 (use-package ghostel
-  :vc (:rev "v0.68.0")
+  :vc (:rev "v0.69.0")
   :bind (:map ghostel-semi-char-mode-map
               ("C-s"  . consult-line)
               ("C-k"  . phlo/ghostel-send-C-k-and-kill)
@@ -545,7 +545,7 @@
 
 ;; agent-shell
 (use-package agent-shell
-  :vc (:rev "v1.0.4")
+  :vc (:rev "v1.0.9")
   :bind (("C-c a r" . agent-shell-send-region)
          ("C-c a R" . agent-shell-send-region-to)
          ("C-c a f" . agent-shell-send-file)
