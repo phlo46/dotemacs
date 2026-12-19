@@ -253,6 +253,12 @@
   :init
   (vertico-mode))
 
+(use-package vertico-sort
+  :after vertico
+  :load-path "elpa/vertico/extensions"
+  :custom
+  (vertico-sort-function #'vertico-sort-history-length-alpha))
+
 ;; orderless completion style
 (use-package orderless
   :vc (:rev "1.8")
