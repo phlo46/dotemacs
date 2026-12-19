@@ -259,6 +259,15 @@
   :custom
   (vertico-sort-function #'vertico-sort-history-length-alpha))
 
+(use-package vertico-directory
+  :after vertico
+  :load-path "elpa/vertico/extensions"
+  :bind (:map vertico-map
+              ("RET" . vertico-directory-enter)
+              ("DEL" . vertico-directory-delete-char)
+              ("M-DEL" . vertico-directory-delete-word))
+  :hook (rfn-eshadow-update-overlay . vertico-directory-tidy))
+
 ;; orderless completion style
 (use-package orderless
   :vc (:rev "1.8")
