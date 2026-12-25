@@ -10,8 +10,6 @@
  '(comint-input-ring-size 10000)
  '(exec-path-from-shell-check-startup-files nil)
  '(ghostel-buffer-name-function nil)
- '(gptel-api-key 'gptel-api-key-from-auth-source)
- '(gptel-default-mode 'org-mode)
  '(httpd-port 8100)
  '(js-indent-level 4)
  '(ledger-accounts-file "~/Dropbox/ledger/Accounts.dat")
@@ -34,8 +32,8 @@
    '(ace-link agent-shell avy browse-at-remote consult consult-ghostel
               corfu deadgrep diminish embark embark-consult embrace
               exec-path-from-shell expand-region eyebrowse
-              eyebrowse-restore forge ghostel goto-last-change gptel
-              helpful highlight-thing jira jira-issues kotlin-ts-mode
+              eyebrowse-restore forge ghostel goto-last-change helpful
+              highlight-thing jira jira-issues kotlin-ts-mode
               ledger-mode magit marginalia multiple-cursors orderless
               org-roam paredit shell-pop sly smart-hungry-delete
               terraform-mode valign vertico vterm vundo ws-butler

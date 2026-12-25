@@ -547,17 +547,6 @@
   :vc (:rev "38e5ffd77493c17c821fd88f938dbf42705a5158")
   :defer t)
 
-;; gptel
-(use-package gptel
-  :vc (:rev "v0.9.9.6")
-  :hook ((gptel-mode . visual-line-mode))
-  :bind (("C-c s-r" . gptel-rewrite)
-         ("C-c s-g" . gptel-menu))
-  :config
-  (gptel-make-openai "ChatGPT" :key #'gptel-api-key-from-auth-source :stream t)
-  (gptel-make-gemini "Gemini" :key #'gptel-api-key-from-auth-source :stream t)
-  (gptel-make-anthropic "Claude" :key #'gptel-api-key-from-auth-source :stream t))
-
 ;; agent-shell
 (use-package agent-shell
   :vc (:rev "v1.1.7")
